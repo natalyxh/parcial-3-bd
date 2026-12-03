@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RapidExpress</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header>
+    <h1>📦 RapidExpress</h1>
+    <nav id="menu">
+      <button data-sec="clientes" class="activo">Clientes</button>
+      <button data-sec="repartidores">Repartidores</button>
+      <button data-sec="envios">Envíos</button>
+      <button data-sec="busquedas">Búsquedas</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="clientes"></section>
+    <section id="repartidores" hidden></section>
+    <section id="envios" hidden></section>
+
+    <section id="busquedas" hidden>
+      <div class="tarjeta">
+        <h2>1. Envíos pendientes o en ruta</h2>
+        <form data-url="/api/busquedas/envios" data-res="r1" class="filtros">
+          <select name="estado">
+            <option value="">pendiente + en ruta</option>
+            <option value="pendiente">solo pendiente</option>
+            <option value="en ruta">solo en ruta</option>
+          </select>
+          <input name="departamento" placeholder="Departamento">
+          <input name="costoMin" type="number" step="0.01" placeholder="Costo mín">
+          <input name="costoMax" type="number" step="0.01" placeholder="Costo máx">
+          <button>Buscar</button>
+        </form>
+        <div id="r1" class="tabla"></div>
+      </div>
+
+      <div class="tarjeta">
+        <h2>2. Repartidores disponibles por zona</h2>
+        <form data-url="/api/busquedas/repartidores-disponibles" data-res="r2" class="filtros">
+          <select name="disponible">
+            <option value="true">Disponibles</option>
+            <option value="false">No disponibles</option>
+          </select>
+          <input name="zona" placeholder="Zona (ej. San Miguel)">
+          <button>Buscar</button>
+        </form>
+        <div id="r2" class="tabla"></div>
+      </div>
+
+      <div class="tarjeta">
+        <h2>3. Pagos que requieren revisión</h2>
+        <form data-url="/api/busquedas/pagos-revision" data-res="r3" class="filtros">
+          <select name="estado">
+            <option value="">pendiente + en revisión</option>
+            <option value="pendiente">pendiente</option>
+            <option value="en revisión">en revisión</option>
+            <option value="rechazado">rechazado</option>
+          </select>
+          <input name="montoMin" type="number" step="0.01" placeholder="Monto mín">
+          <input name="montoMax" type="number" step="0.01" placeholder="Monto máx">
+          <select name="metodoPago">
+            <option value="">Todos los métodos</option>
+            <option>efectivo</option><option>tarjeta</option><option>transferencia</option>
+          </select>
+          <button>Buscar</button>
+        </form>
+        <div id="r3" class="tabla"></div>
+      </div>
+
+      <div class="tarjeta">
+        <h2>4. Clientes con más envíos y costo acumulado</h2>
+        <form data-url="/api/busquedas/clientes-top" data-res="r4" class="filtros">
+          <input name="minEnvios" type="number" min="1" placeholder="Mínimo de envíos">
+          <input name="limite" type="number" min="1" placeholder="Cuántos mostrar">
+          <button>Buscar</button>
+        </form>
+        <div id="r4" class="tabla"></div>
+      </div>
+
+      <div class="tarjeta">
+        <h2>5. Repartidores con alto volumen de entregas</h2>
+        <form data-url="/api/busquedas/repartidores-top" data-res="r5" class="filtros">
+          <input name="minEntregados" type="number" min="1" placeholder="Mínimo de entregados">
+          <button>Buscar</button>
+        </form>
+        <div id="r5" class="tabla"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

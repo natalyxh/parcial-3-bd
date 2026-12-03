@@ -1,0 +1,24 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: #f2f4f8; color: #222; }
+header { background: #1d3557; color: #fff; padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+header h1 { margin: 0; font-size: 22px; }
+nav button { background: transparent; color: #fff; border: 0; padding: 8px 14px; margin-right: 4px; cursor: pointer; border-radius: 6px; font-size: 15px; }
+nav button:hover { background: #457b9d; }
+nav button.activo { background: #e63946; }
+main { max-width: 1000px; margin: 20px auto; padding: 0 12px; }
+.tarjeta { background: #fff; border-radius: 8px; padding: 16px; margin-bottom: 18px; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+h2 { margin: 0 0 12px; font-size: 18px; color: #1d3557; }
+form { display: flex; flex-wrap: wrap; gap: 8px; }
+input, select { padding: 8px; border: 1px solid #bbb; border-radius: 6px; font-size: 14px; }
+label.check { display: flex; align-items: center; gap: 6px; font-size: 14px; }
+button { padding: 8px 14px; border: 0; border-radius: 6px; background: #457b9d; color: #fff; cursor: pointer; font-size: 14px; }
+button:hover { background: #1d3557; }
+button.rojo { background: #e63946; }
+button.gris { background: #888; }
+.tabla { overflow-x: auto; margin-top: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 8px; border-bottom: 1px solid #ddd; text-align: left; }
+th { background: #a8dadc; }
+.msg { margin-top: 8px; font-size: 14px; }
+.error { color: #c1121f; }
+.vacio { color: #666; padding: 8px; }
