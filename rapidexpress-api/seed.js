@@ -1,3 +1,4 @@
+require('dns').setServers(['8.8.8.8','1.1.1.1']);
 // Llena la base con datos de prueba:  npm run seed
 require('dotenv').config();
 const mongoose = require('mongoose');
